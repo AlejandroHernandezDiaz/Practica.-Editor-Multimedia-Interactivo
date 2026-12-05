@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_texts Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_texts
+  m_TableCollectionNameGuidString: 4d2dcc0f77c4be941984dbb89ae02146
+  m_Entries:
+  - m_Id: 30847557632
+    m_Key: _build
+    m_Metadata:
+      m_Items: []
+  - m_Id: 146333523968
+    m_Key: _move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 198783295488
+    m_Key: _rotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 297999556608
+    m_Key: _destroy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14522516004864
+    m_Key: _lumberbill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14893762240512
+    m_Key: _soldier barracks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15178026999808
+    m_Key: _archer barracks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15249783152640
+    m_Key: _house
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15313981169664
+    m_Key: _urban center
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15390996979712
+    m_Key: _forge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15476472700928
+    m_Key: _church
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15544504311808
+    m_Key: _market
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15598032019456
+    m_Key: _mine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15649261248512
+    m_Key: _windmill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15737253552128
+    m_Key: _catapult tower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15827607248896
+    m_Key: _watchtower
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5109189864276099281
+  references:
+    version: 2
+    RefIds:
+    - rid: 5109189864276099281
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796466746039
