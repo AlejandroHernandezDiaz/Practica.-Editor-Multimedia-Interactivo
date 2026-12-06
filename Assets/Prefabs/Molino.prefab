@@ -50,10 +50,55 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 720aee0657c58124d87fbf6b8a6984d2, type: 3}
       propertyPath: m_Name
-      value: building_windmill_blue
+      value: Molino
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 720aee0657c58124d87fbf6b8a6984d2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -2172329444727646584}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 720aee0657c58124d87fbf6b8a6984d2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6218240874688468715}
   m_SourcePrefab: {fileID: 100100000, guid: 720aee0657c58124d87fbf6b8a6984d2, type: 3}
+--- !u!1 &2688011104797717294 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 720aee0657c58124d87fbf6b8a6984d2, type: 3}
+  m_PrefabInstance: {fileID: 2993998793923939967}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &-2172329444727646584
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2688011104797717294}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.1257699, y: 0.68528026, z: 0.7939395}
+  m_Center: {x: -0.0049862564, y: 0.3426256, z: 0.018030092}
+--- !u!114 &6218240874688468715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2688011104797717294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d71fbb173bb6f0a45b6b482c9ea9ba70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjetoEditable
+  appearDuration: 0.25

@@ -50,10 +50,55 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 97362ca63e3e9ed4ca24e7b72ec14268, type: 3}
       propertyPath: m_Name
-      value: building_home_B_blue
+      value: Casa
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 97362ca63e3e9ed4ca24e7b72ec14268, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -3993409176085977685}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 97362ca63e3e9ed4ca24e7b72ec14268, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -8059747763399366779}
   m_SourcePrefab: {fileID: 100100000, guid: 97362ca63e3e9ed4ca24e7b72ec14268, type: 3}
+--- !u!1 &8280730689240178474 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 97362ca63e3e9ed4ca24e7b72ec14268, type: 3}
+  m_PrefabInstance: {fileID: 9091212258152489595}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &-3993409176085977685
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8280730689240178474}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.87492824, y: 1.2800002, z: 1.0986516}
+  m_Center: {x: 0.0012886524, y: 0.64, z: 0.010674149}
+--- !u!114 &-8059747763399366779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8280730689240178474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d71fbb173bb6f0a45b6b482c9ea9ba70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjetoEditable
+  appearDuration: 0.25
