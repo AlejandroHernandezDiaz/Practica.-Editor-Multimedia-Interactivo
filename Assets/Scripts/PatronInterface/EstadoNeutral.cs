@@ -1,16 +1,17 @@
 using UnityEngine;
 
-public class EstadoNeutral : MonoBehaviour
+public class EstadoNeutral : IEstadoEditor
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+   public void Entrar(GameManager editor)
+   {
 
-    // Update is called once per frame
-    void Update()
-    {
+   }
+   public void Ejecutar(GameManager editor)
+   {
         
-    }
+   }
+   public void Salir(GameManager editor)
+   {
+
+   }
 }

@@ -11,4 +11,9 @@ public class ObjetoEditable : MonoBehaviour
         transform.localScale = Vector3.zero;
         LeanTween.scale(gameObject, escalaOriginal, appearDuration).setEaseOutBack();
     }
+
+    public void Destruir()
+    {
+        Destroy(gameObject);
+    }
 }

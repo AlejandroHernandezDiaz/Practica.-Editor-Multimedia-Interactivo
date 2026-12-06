@@ -1,16 +1,57 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class EstadoMover : MonoBehaviour
+public class EstadoMover : IEstadoEditor
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private ObjetoEditable objetoSeleccionado; //el edificio que estoy moviendo
+    public void Entrar(GameManager editor)
     {
-        
+        objetoSeleccionado = null;
+    }
+    public void Ejecutar(GameManager editor)
+    {
+        if (objetoSeleccionado == null)
+        {
+            BuscarObjeto(editor);
+        }
+        else
+        {
+            Arrastrar(editor);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Salir(GameManager editor)
     {
-        
+        objetoSeleccionado = null;
+    }
+
+    private void BuscarObjeto(GameManager editor)
+    {
+        if (!Input.GetMouseButtonDown(0)) return;
+        if (EventSystem.current.IsPointerOverGameObject()) return;
+
+        if (editor.TryGetObjetoEditable(out ObjetoEditable objeto))
+        {
+            objetoSeleccionado = objeto;
+        }
+        else
+        {
+            editor.VolverANeutral(); //al clickar cualquier cosa que no sea uno de los objetos editables salimos a modo neutral
+        }
+    }
+
+    private void Arrastrar(GameManager editor)
+    {
+        if (Input.GetMouseButton(0))
+        {
+            if (editor.TryGetPointGround(out Vector3 point))
+            {
+                objetoSeleccionado.transform.position = point;
+            }
+        }
+        else
+        {
+            objetoSeleccionado = null; //sueltas el click y el edificio se queda donde lo has dejado
+        }
     }
 }

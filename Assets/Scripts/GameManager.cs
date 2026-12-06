@@ -1,55 +1,82 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private LayerMask groundMask;
-    [SerializeField] float maxRayDistance = 100f; 
+    [SerializeField] private float maxRayDistance = 100f; 
     [SerializeField] private GameObject[] prefabs;
-    private GameObject prefabActual; //prefab elegido por el jugador
-    private GameObject instanciaActual; //copia del prefab que sigue al ratón
-  
+    [SerializeField] private float velocidadRotacion = 0.4f;
+    public float VelocidadRotacion => velocidadRotacion; //variable pública para que el script EstadoRotar la pueda leer
+
+    private IEstadoEditor estadoActual;
+
+    private EstadoNeutral estadoNeutral = new EstadoNeutral();
+    private EstadoConstruir estadoConstruir = new EstadoConstruir();
+    private EstadoMover estadoMover = new EstadoMover();
+    private EstadoRotar estadoRotar = new EstadoRotar();
+    private EstadoDestruir estadoDestruir = new EstadoDestruir();
+
     void Start()
     {
-        
+        CambiarEstado(estadoNeutral);
     }
 
     void Update()
     {
-        if (instanciaActual == null) return; //no hay nada que colocar
-       
-        if (TryGetPointGround(out Vector3 point))
+        estadoActual.Ejecutar(this);
+    }
+
+    //Sale del estado actual y entra en el nuevo "nuevo estado"
+    public void CambiarEstado(IEstadoEditor nuevoEstado)
+    {
+        if (estadoActual != null)
         {
-            instanciaActual.transform.position = point;
-            if (Input.GetMouseButtonDown(0) && !EventSystem.current.IsPointerOverGameObject())
-            {
-                instanciaActual = null; //se queda donde está
-            }
+            estadoActual.Salir(this);
         }
+        estadoActual = nuevoEstado;
+        estadoActual.Entrar(this);
+    }
+
+    //Métodos para las opciones del menú inferior
+    public void ActivarMover()
+    {
+        CambiarEstado(estadoMover);
+    }
+    public void ActivarRotar()
+    {
+        CambiarEstado(estadoRotar);
+    }
+    public void ActivarDestruir()
+    {
+        CambiarEstado(estadoDestruir);
+    }
+
+    //Métodos para los botones del popup de destruir
+    public void ConfirmarDestruir()
+    {
+        estadoDestruir.Confirmar();
+    }
+    public void CancelarDestruir()
+    {
+        estadoDestruir.Cancelar();
+    }
+
+    //Vuelve al estado neutral (no se está utilizando ninguna herramienta).
+    public void VolverANeutral()
+    {
+        CambiarEstado(estadoNeutral);
     }
 
     //Elige un prefab y lo crea para seguir al ratón, cada botón del menú lateral llama a un prefab
-    //"indice" indica la posicion del prefab en el array
+    //"indice" indica la posicion del prefab en el array (de 0 a 11)
     public void SeleccionarPrefab(int indice)
     {
         if (indice < 0 || indice >= prefabs.Length) return;
-        if (instanciaActual != null)
+        if (estadoActual != estadoConstruir)
         {
-            Destroy(instanciaActual);
+            CambiarEstado(estadoConstruir);
         }
-        prefabActual = prefabs[indice];
-        instanciaActual = CrearInstancia(prefabActual, Vector3.zero);
-    }
-
-    //Instancia un prefab con una animación de aparición.
-    //"prefab" es el prefab a crear, "position", la posición inicial,
-    //y termina devolviendo el objeto creado con returns.
-    private GameObject CrearInstancia(GameObject prefab, Vector3 position)
-    {
-        GameObject instancia = Instantiate(prefab, position, Quaternion.identity);
-        instancia.GetComponent<ObjetoEditable>().PlayAppearAnimation();
-        
-        return instancia;
+        estadoConstruir.SeleccionarPrefab(prefabs[indice]);
     }
 
     //Lanza un rayo desde el ratón y dice si ha tocado el suelo.
@@ -65,6 +92,22 @@ public class GameManager : MonoBehaviour
             return true;
         }
         point = Vector3.zero;
+        return false;
+    }
+
+    //Lanza un rayo desde el ratón y dice si ha tocado un objeto editable.
+    //"onjeto" es el objeto editable tocado, o null si no hay ninguno.
+    //Devuelve true si el rayo toca un objeto editable
+    public bool TryGetObjetoEditable(out ObjetoEditable objeto)
+    {
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        RaycastHit hit;
+        if (Physics.Raycast(ray, out hit, maxRayDistance))
+        {
+            objeto = hit.collider.GetComponentInParent<ObjetoEditable>(); //hit.collider es el collider que ha tocado el rayo
+            return objeto != null; //devuelve true solo si encuentra el script
+        }
+        objeto = null;
         return false;
     }
 }
