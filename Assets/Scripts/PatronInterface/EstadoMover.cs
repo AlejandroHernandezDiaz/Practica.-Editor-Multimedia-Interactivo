@@ -7,6 +7,7 @@ public class EstadoMover : IEstadoEditor
     public void Entrar(GameManager editor)
     {
         objetoSeleccionado = null;
+        editor.MostrarMensaje("msg_move_select");
     }
     public void Ejecutar(GameManager editor)
     {
@@ -33,6 +34,7 @@ public class EstadoMover : IEstadoEditor
         if (editor.TryGetObjetoEditable(out ObjetoEditable objeto))
         {
             objetoSeleccionado = objeto;
+            editor.MostrarMensaje("msg_move_drag");
         }
         else
         {
@@ -52,6 +54,7 @@ public class EstadoMover : IEstadoEditor
         else
         {
             objetoSeleccionado = null; //sueltas el click y el edificio se queda donde lo has dejado
+            editor.MostrarMensaje("msg_move_select");
         }
     }
 }

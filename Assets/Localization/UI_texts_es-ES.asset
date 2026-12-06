@@ -31,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 297999556608
-    m_Localized: Destruir
+    m_Localized: Demoler
     m_Metadata:
       m_Items: []
   - m_Id: 14522516004864
@@ -80,6 +80,54 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 15827607248896
     m_Localized: Atalaya
+    m_Metadata:
+      m_Items: []
+  - m_Id: 480816650543104
+    m_Localized: Elige la estructura que quieres construir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 481311549054976
+    m_Localized: Haz clic en el suelo para colocarlo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 481553413595136
+    m_Localized: Haz clic sobre un edificio para moverlo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 481771425128448
+    m_Localized: "Mueve el rat\xF3n para mover el edificio, suelta el clic para terminar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 482940436373504
+    m_Localized: Haz clic sobre un edificio para rotarlo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 483394721439744
+    m_Localized: "Mueve el rat\xF3n a la izquierda/derecha y clica para terminar. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 483766701678592
+    m_Localized: Haz clic sobre un edificio para demolerlo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 484385235689472
+    m_Localized: Cancelar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 484492324659200
+    m_Localized: Construir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 484894583578624
+    m_Localized: "\xBFSeguro que quieres eliminar este edificio?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 485132283174912
+    m_Localized: Demoler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 485273895460864
+    m_Localized: Mejor no
     m_Metadata:
       m_Items: []
   references:

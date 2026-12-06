@@ -8,6 +8,7 @@ public class EstadoRotar : IEstadoEditor
     public void Entrar(GameManager editor)
     {
         objetoSeleccionado = null;
+        editor.MostrarMensaje("msg_rotate_select");
     }
 
     public void Ejecutar(GameManager editor)
@@ -36,6 +37,7 @@ public class EstadoRotar : IEstadoEditor
         {
             objetoSeleccionado = objeto;
             ultimaPosicionX = Input.mousePosition.x;
+            editor.MostrarMensaje("msg_rotate_active");
         }
         else
         {
@@ -54,6 +56,7 @@ public class EstadoRotar : IEstadoEditor
         if (Input.GetMouseButtonDown(0))
         {
             objetoSeleccionado = null; //al soltar el click, se desselecciona y deja de rotar.
+            editor.MostrarMensaje("msg_rotate_select");
         }
     }
 }

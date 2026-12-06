@@ -9,6 +9,7 @@ public class EstadoDestruir : IEstadoEditor
     public void Entrar(GameManager editor)
     {
         Reiniciar();
+        editor.MostrarMensaje("msg_destroy_select");
     }
 
     public void Ejecutar(GameManager editor)

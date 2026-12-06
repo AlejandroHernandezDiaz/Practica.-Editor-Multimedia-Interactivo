@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public class GameManager : MonoBehaviour
 {
@@ -7,6 +8,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject[] prefabs;
     [SerializeField] private float velocidadRotacion = 0.4f;
     public float VelocidadRotacion => velocidadRotacion; //variable pública para que el script EstadoRotar la pueda leer
+
+    public event Action<String> MensajeCambiado;
 
     private IEstadoEditor estadoActual;
 
@@ -77,6 +80,13 @@ public class GameManager : MonoBehaviour
             CambiarEstado(estadoConstruir);
         }
         estadoConstruir.SeleccionarPrefab(prefabs[indice]);
+    }
+
+    //Avisa a la interfaz de que hay que mostrar un mensaje.
+    //"clave" es la clave del texto en la tabla de localización.
+    public void MostrarMensaje(string clave)
+    {
+        MensajeCambiado?.Invoke(clave);
     }
 
     //Lanza un rayo desde el ratón y dice si ha tocado el suelo.
