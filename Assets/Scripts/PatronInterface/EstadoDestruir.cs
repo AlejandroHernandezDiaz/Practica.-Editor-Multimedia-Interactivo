@@ -33,7 +33,8 @@ public class EstadoDestruir : IEstadoEditor
             objetoSeleccionado.Destruir();
         }
 
-        Reiniciar();
+        objetoSeleccionado = null;
+        esperandoConfirmacion = false;
     }
 
     //Cierra la confirmación sin borrar y vuelves a elegir un edificio.
@@ -50,6 +51,7 @@ public class EstadoDestruir : IEstadoEditor
         if (editor.TryGetObjetoEditable(out ObjetoEditable objeto))
         {
             objetoSeleccionado = objeto;
+            objetoSeleccionado.SetResaltado(true);
             esperandoConfirmacion = true;
             editor.MostrarPopupEliminar(true);
         }
@@ -61,6 +63,10 @@ public class EstadoDestruir : IEstadoEditor
 
     private void Reiniciar()
     {
+        if (objetoSeleccionado != null)
+        {
+            objetoSeleccionado.SetResaltado(false);
+        }
         objetoSeleccionado = null;
         esperandoConfirmacion = false;
     }

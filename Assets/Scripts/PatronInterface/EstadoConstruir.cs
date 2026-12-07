@@ -22,17 +22,22 @@ public class EstadoConstruir : IEstadoEditor
             Object.Destroy(instanciaActual);
         }
         instanciaActual = Object.Instantiate(prefab);
-        instanciaActual.GetComponent<ObjetoEditable>().PlayAppearAnimation();
+        ObjetoEditable objeto = instanciaActual.GetComponent<ObjetoEditable>();
+        objeto.PlayAppearAnimation();
+        objeto.SetResaltado(true);
+        objeto.Levantar();
     }
     public void Ejecutar(GameManager editor)
     {
         if (instanciaActual == null) return;
         if (editor.TryGetPointGround(out Vector3 point))
         {
-            instanciaActual.transform.position = point;
-
+            ObjetoEditable objeto = instanciaActual.GetComponent<ObjetoEditable>();
+            objeto.MoverASuelo(point);
             if (Input.GetMouseButtonDown(0) && !EventSystem.current.IsPointerOverGameObject())
             {
+                objeto.SetResaltado(false);
+                objeto.Soltar();
                 instanciaActual = null; //se queda donde está
                 editor.VolverANeutral();
             }

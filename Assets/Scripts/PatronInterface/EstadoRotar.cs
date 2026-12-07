@@ -25,7 +25,7 @@ public class EstadoRotar : IEstadoEditor
 
     public void Salir(GameManager editor)
     {
-        objetoSeleccionado = null;
+        Deseleccionar();
     }
 
     private void BuscarObjeto(GameManager editor)
@@ -36,6 +36,8 @@ public class EstadoRotar : IEstadoEditor
         if (editor.TryGetObjetoEditable(out ObjetoEditable objeto))
         {
             objetoSeleccionado = objeto;
+            objetoSeleccionado.SetResaltado(true);
+            objetoSeleccionado.Levantar();
             ultimaPosicionX = Input.mousePosition.x;
             editor.MostrarMensaje("msg_rotate_active");
         }
@@ -55,8 +57,18 @@ public class EstadoRotar : IEstadoEditor
 
         if (Input.GetMouseButtonDown(0))
         {
-            objetoSeleccionado = null; //al soltar el click, se desselecciona y deja de rotar.
+            Deseleccionar();
             editor.MostrarMensaje("msg_rotate_select");
         }
+    }
+
+    private void Deseleccionar()
+    {
+        if (objetoSeleccionado != null)
+        {
+            objetoSeleccionado.SetResaltado(false);
+            objetoSeleccionado.Soltar();
+        }
+        objetoSeleccionado = null;
     }
 }

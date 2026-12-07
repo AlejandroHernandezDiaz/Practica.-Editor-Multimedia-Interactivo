@@ -13397,7 +13397,6 @@ GameObject:
   - component: {fileID: 1377747152}
   - component: {fileID: 1377747151}
   - component: {fileID: 1377747153}
-  - component: {fileID: 1377747154}
   m_Layer: 5
   m_Name: PanelMensajes
   m_TagString: Untagged
@@ -13477,21 +13476,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PanelMensajesUI
   gameManager: {fileID: 846724960}
+  panel: {fileID: 1377747150}
   textoMensaje: {fileID: 1545915341}
   nombreTabla: UI_texts
-  grupo: {fileID: 1377747154}
---- !u!225 &1377747154
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1377747149}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
+  margenOculto: 20
+  duracion: 0.3
 --- !u!1001 &1378929217
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14391,6 +14380,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PopupEliminarUI
   gameManager: {fileID: 846724960}
   grupo: {fileID: 1733002294}
+  caja: {fileID: 400213697}
+  duracionApertura: 0.25
+  duracionCierre: 0.15
+  escalaInicial: 0.7
 --- !u!1 &1510677183
 GameObject:
   m_ObjectHideFlags: 0
@@ -16659,7 +16652,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 18.45
+  m_fontSize: 26.1
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -16942,7 +16935,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24.1
+  m_fontSize: 23.55
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -19573,7 +19566,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 18.55
+  m_fontSize: 26.5
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1

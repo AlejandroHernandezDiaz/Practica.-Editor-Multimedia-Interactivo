@@ -101,4 +101,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d71fbb173bb6f0a45b6b482c9ea9ba70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjetoEditable
-  appearDuration: 0.25
+  duracionAparicion: 0.25
+  escalaAplastado: {x: 1.2, y: 0.8, z: 1.2}
+  duracionAterrizaje: 0.2
+  duracionEliminar: 0.25
+  colorResaltado: {r: 0.15619439, g: 0.29146567, b: 0.735849, a: 1}
+  intensidadResaltado: 0.5
