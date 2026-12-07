@@ -4,7 +4,7 @@ public class EstadoNeutral : IEstadoEditor
 {
    public void Entrar(GameManager editor)
    {
-
+        editor.MostrarMensaje("");
    }
    public void Ejecutar(GameManager editor)
    {

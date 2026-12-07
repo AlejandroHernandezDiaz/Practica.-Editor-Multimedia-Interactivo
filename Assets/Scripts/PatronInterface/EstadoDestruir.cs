@@ -14,13 +14,7 @@ public class EstadoDestruir : IEstadoEditor
 
     public void Ejecutar(GameManager editor)
     {
-        if (esperandoConfirmacion)
-        {
-            //TEMPORAL: SUSTITUIR POR LOS BOTONES DEL POPUP
-            if (Input.GetKeyDown(KeyCode.Y)) Confirmar();
-            if (Input.GetKeyDown(KeyCode.N)) Cancelar();
-            return;
-        }
+        if (esperandoConfirmacion) return;
 
         BuscarObjeto(editor);
     }
@@ -28,6 +22,7 @@ public class EstadoDestruir : IEstadoEditor
     public void Salir(GameManager editor)
     {
         Reiniciar();
+        editor.MostrarPopupEliminar(false);
     }
 
     //destruye el edificio seleccionado y cierra la confirmación.
@@ -56,7 +51,7 @@ public class EstadoDestruir : IEstadoEditor
         {
             objetoSeleccionado = objeto;
             esperandoConfirmacion = true;
-            Debug.Log("¿Quieres Destruir" + objeto.name + "? (Y = sí, N = no");
+            editor.MostrarPopupEliminar(true);
         }
         else
         {

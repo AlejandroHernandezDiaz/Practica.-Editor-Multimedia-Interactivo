@@ -10,6 +10,9 @@ public class GameManager : MonoBehaviour
     public float VelocidadRotacion => velocidadRotacion; //variable pública para que el script EstadoRotar la pueda leer
 
     public event Action<String> MensajeCambiado;
+    public event Action<bool> MenuObjetosCambiado;
+    public event Action<bool> PopupEliminarCambiado;
+    public event Action<bool> MenuInferiorCambiado;
 
     private IEstadoEditor estadoActual;
 
@@ -41,6 +44,10 @@ public class GameManager : MonoBehaviour
     }
 
     //Métodos para las opciones del menú inferior
+    public void ActivarConstruir()
+    {
+        CambiarEstado(estadoConstruir);
+    }
     public void ActivarMover()
     {
         CambiarEstado(estadoMover);
@@ -58,10 +65,12 @@ public class GameManager : MonoBehaviour
     public void ConfirmarDestruir()
     {
         estadoDestruir.Confirmar();
+        MostrarPopupEliminar(false);
     }
     public void CancelarDestruir()
     {
         estadoDestruir.Cancelar();
+        MostrarPopupEliminar(false);
     }
 
     //Vuelve al estado neutral (no se está utilizando ninguna herramienta).
@@ -80,6 +89,8 @@ public class GameManager : MonoBehaviour
             CambiarEstado(estadoConstruir);
         }
         estadoConstruir.SeleccionarPrefab(prefabs[indice]);
+        MostrarMensaje("msg_place");
+        MostrarMenuObjetos(false);
     }
 
     //Avisa a la interfaz de que hay que mostrar un mensaje.
@@ -87,6 +98,25 @@ public class GameManager : MonoBehaviour
     public void MostrarMensaje(string clave)
     {
         MensajeCambiado?.Invoke(clave);
+    }
+
+    //Pide a la interfaz que muestre u oculte el menú lateral.
+    //"visible", true lo muestra, false lo oculta.
+    public void MostrarMenuObjetos(bool visible)
+    {
+        MenuObjetosCambiado?.Invoke(visible);
+    }
+
+    //Pide a la interfaz que muestre u oculte el popup de confirmación de eliminar.
+    public void MostrarPopupEliminar(bool visible)
+    {
+        PopupEliminarCambiado?.Invoke(visible);
+    }
+
+    //Pide a la interfaz que muestre u oculte el menú inferior de acciones.
+    public void MostrarMenuInferior(bool visible)
+    {
+        MenuInferiorCambiado?.Invoke(visible);
     }
 
     //Lanza un rayo desde el ratón y dice si ha tocado el suelo.

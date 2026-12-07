@@ -8,6 +8,9 @@ public class EstadoConstruir : IEstadoEditor
     public void Entrar(GameManager editor)
     {
         instanciaActual = null;
+        editor.MostrarMensaje("msg_create_select");
+        editor.MostrarMenuObjetos(true);
+        editor.MostrarMenuInferior(false);
     }
 
     //Crea el edificio elegido para seguir al ratón
@@ -37,6 +40,9 @@ public class EstadoConstruir : IEstadoEditor
     }
     public void Salir(GameManager editor)
     {
+        editor.MostrarMenuObjetos(false);
+        editor.MostrarMenuInferior(true);
+
         if (instanciaActual != null)
         {
             Object.Destroy(instanciaActual); //salimos sin fijar el objeto y no se queda
