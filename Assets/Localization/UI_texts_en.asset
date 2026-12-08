@@ -130,6 +130,10 @@ MonoBehaviour:
     m_Localized: Never mind
     m_Metadata:
       m_Items: []
+  - m_Id: 1161316742488064
+    m_Localized: You cannot build here.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

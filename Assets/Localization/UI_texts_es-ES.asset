@@ -130,6 +130,10 @@ MonoBehaviour:
     m_Localized: Mejor no
     m_Metadata:
       m_Items: []
+  - m_Id: 1161316742488064
+    m_Localized: No puedes construir en este sitio.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

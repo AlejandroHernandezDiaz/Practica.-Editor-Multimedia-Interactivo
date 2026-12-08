@@ -107,6 +107,7 @@ MonoBehaviour:
   duracionEliminar: 0.25
   colorResaltado: {r: 0.2, g: 0.34901962, b: 1, a: 1}
   intensidadResaltado: 0.5
-  alturaLevantado: 0.5
+  colorInvalido: {r: 1, g: 0, b: 0, a: 1}
+  alturaLevantado: 1.5
   velocidadVertical: 4
   particulasAterrizaje: {fileID: 2648687655150422789, guid: 905baa53fe318284ba0b65dba7a4d832, type: 3}

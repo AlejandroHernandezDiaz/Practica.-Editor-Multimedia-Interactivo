@@ -8,8 +8,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject[] prefabs;
     [SerializeField] private float velocidadRotacion = 0.4f;
     public float VelocidadRotacion => velocidadRotacion; //variable pública para que el script EstadoRotar la pueda leer
-    [SerializeField] private float gradosPorTick = 60f; //cada cuandos grados suena un tick
+    [SerializeField] private float gradosPorTick = 60f; //cada cuandos grados suena un tick.
     public float GradosPorTick => gradosPorTick;
+    private Hexagono hexagonoIndicado; //el hexágono que está iluminado ahora mismo.
 
 
     public event Action<String> MensajeCambiado;
@@ -41,6 +42,7 @@ public class GameManager : MonoBehaviour
         if (estadoActual != null)
         {
             estadoActual.Salir(this);
+            OcultarIndicador();
         }
         estadoActual = nuevoEstado;
         estadoActual.Entrar(this);
@@ -149,8 +151,48 @@ public class GameManager : MonoBehaviour
         return false;
     }
 
+    //Lanza un rayo desde el ratón y dice si ha tocado un hexágono de terreno.
+    //"hexagono" es el hexágono bajo el ratón, o null si no hay ninguno.
+    //true si el rayo toca un hexágono.
+    public bool TryGetHexagono(out Hexagono hexagono)
+    {
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        RaycastHit hit;
+        if(Physics.Raycast(ray, out hit, maxRayDistance, groundMask))
+        {
+            hexagono = hit.collider.GetComponentInParent<Hexagono>();
+            return hexagono != null;
+        }
+
+        hexagono = null;
+        return false;
+    }
+
+    //Ilumina el hexágono indicado y apaga el que estaba iluminado antes.
+    //"hexagono" es el hexágono que se quiere iluminar.
+    //"valido" es true si se puede construir en él, sino false.
+    public void MostrarIndicador(Hexagono hexagono, bool valido)
+    {
+        if (hexagonoIndicado != null && hexagonoIndicado != hexagono)
+        {
+            hexagonoIndicado.SetIndicador(false); //apagamos el anterior.
+        }
+        hexagonoIndicado = hexagono;
+        hexagonoIndicado.SetIndicador(true, valido);
+    }
+
+    //Apaga el indicador del hexágono iluminado, si lo hay.
+    public void OcultarIndicador()
+    {
+        if (hexagonoIndicado != null)
+        {
+            hexagonoIndicado.SetIndicador(false);
+            hexagonoIndicado = null;
+        }
+    }
+
     //Lanza un rayo desde el ratón y dice si ha tocado un objeto editable.
-    //"onjeto" es el objeto editable tocado, o null si no hay ninguno.
+    //"objeto" es el objeto editable tocado, o null si no hay ninguno.
     //Devuelve true si el rayo toca un objeto editable
     public bool TryGetObjetoEditable(out ObjetoEditable objeto)
     {

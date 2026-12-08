@@ -127,6 +127,10 @@ MonoBehaviour:
     m_Key: UI_destroy_keep
     m_Metadata:
       m_Items: []
+  - m_Id: 1161316742488064
+    m_Key: msg_no_build
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

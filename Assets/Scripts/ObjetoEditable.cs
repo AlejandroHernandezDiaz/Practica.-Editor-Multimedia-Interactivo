@@ -9,8 +9,10 @@ public class ObjetoEditable : MonoBehaviour
     [SerializeField] private float duracionEliminar = 0.25f;
     [SerializeField] private Color colorResaltado = new Color(1f, 0.85f, 0.2f);
     [SerializeField, Range(0f, 1f)] private float intensidadResaltado = 0.5f;
+    [SerializeField] private Color colorInvalido = Color.red;
+    public Hexagono HexagonoActual { get; set; } //el hexágono donde está colocado.
 
-    [SerializeField] private float alturaLevantado = 0.5f;
+    [SerializeField] private float alturaLevantado = 1.5f;
     [SerializeField] private float velocidadVertical = 4f;
     [SerializeField] private ParticleSystem particulasAterrizaje; //efecto de partículas
 
@@ -96,11 +98,37 @@ public class ObjetoEditable : MonoBehaviour
     //"resaltado" es true para resaltar, false para volver al color original
     public void SetResaltado(bool resaltado)
     {
+        if (resaltado)
+        {
+            MezclarColor(colorResaltado);
+        }
+        else
+        {
+            RestaurarColor();
+        }
+    }
+
+    //Cambia el resaltado a rojo (posición no válida) o vuelve al resaltado normal.
+    //"inválido" es true para ponerlo en rojo.
+    public void SetInvalido(bool invalido)
+    {
+        MezclarColor(invalido ? colorInvalido : colorResaltado);
+    }
+
+    private void MezclarColor(Color destino)
+    {
         foreach (DyedMaterial dyed in materiales)
         {
-            Color color = resaltado ? Color.Lerp(dyed.original, colorResaltado, intensidadResaltado) : dyed.original;
-
+            Color color = Color.Lerp(dyed.original, destino, intensidadResaltado);
             dyed.material.SetColor(dyed.propiedad, color);
+        }
+    }
+
+    private void RestaurarColor()
+    {
+        foreach (DyedMaterial dyed in materiales)
+        {
+            dyed.material.SetColor(dyed.propiedad, dyed.original);
         }
     }
 
@@ -148,6 +176,11 @@ public class ObjetoEditable : MonoBehaviour
     //Elimina el objeto con una animación: se encoge hasta desaparecer y se destruye.
     public void Destruir()
     {
+        if (HexagonoActual != null)
+        {
+            HexagonoActual.Liberar(); //el hexágono vuelve a estar libre.
+        }
+
         foreach (Collider objetocollider in GetComponentsInChildren<Collider>())
         {
             objetocollider.enabled = false; //mientras desaparece no se puede seleccionar.

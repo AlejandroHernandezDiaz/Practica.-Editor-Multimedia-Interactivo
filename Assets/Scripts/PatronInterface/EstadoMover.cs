@@ -4,6 +4,9 @@ using UnityEngine.EventSystems;
 public class EstadoMover : IEstadoEditor
 {
     private ObjetoEditable objetoSeleccionado; //el edificio que estoy moviendo
+    private Hexagono hexagonoOrigen; //de dónde lo hemos cogido.
+    private Hexagono hexagonoDestino; //el hexágono qu ehay bajo el ratón.
+    private bool destinoValido;
     public void Entrar(GameManager editor)
     {
         objetoSeleccionado = null;
@@ -34,8 +37,12 @@ public class EstadoMover : IEstadoEditor
         if (editor.TryGetObjetoEditable(out ObjetoEditable objeto))
         {
             objetoSeleccionado = objeto;
+            hexagonoOrigen = objeto.HexagonoActual; //recuerda de dónde viene.
+            hexagonoDestino = hexagonoOrigen;
+            destinoValido = true;
             objetoSeleccionado.SetResaltado(true);
             objetoSeleccionado.Levantar();
+            editor.MostrarIndicador(hexagonoOrigen, true);
             editor.MostrarMensaje("msg_move_drag");
         }
         else
@@ -48,26 +55,64 @@ public class EstadoMover : IEstadoEditor
     {
         if (Input.GetMouseButton(0))
         {
-            if (editor.TryGetPointGround(out Vector3 point))
+            if (editor.TryGetHexagono(out Hexagono hexagono))
             {
-                objetoSeleccionado.MoverASuelo(point);
+                objetoSeleccionado.MoverASuelo(hexagono.PuntoColocacion);
+                hexagonoDestino = hexagono;
+
+                //vale si es explanada y está libre, o es el hexágono de origen.
+                bool valido = hexagono.EsConstruible && (!hexagono.EstaOcupado || hexagono == hexagonoOrigen);
+                editor.MostrarIndicador(hexagono, valido);
+                ActualizarValidez(editor, valido);
             }
         }
         else
         {
-            AudioEffects.Instance.PlaySound(IdSonido.Soltar);
-            Deseleccionar();
-            editor.MostrarMensaje("msg_move_select");
+            Soltar(editor);
         }
+    }
+
+    //Cambia el color rojo y el mensaje sólo cuando la validez cambia.
+    private void ActualizarValidez(GameManager editor, bool valido)
+    {
+        if (valido == destinoValido) return;
+
+        destinoValido = valido;
+        objetoSeleccionado.SetInvalido(!valido);
+        editor.MostrarMensaje(valido ? "msg_move_drag" : "msg_no_build");
+    }
+
+    private void Soltar(GameManager editor)
+    {
+        if (destinoValido && hexagonoDestino != null)
+        {
+            //Liberamos el hexágono viejo y ocupamos el nuevo.
+            if (hexagonoOrigen != null) hexagonoOrigen.Liberar();
+            hexagonoDestino.Ocupar(objetoSeleccionado);
+            objetoSeleccionado.HexagonoActual = hexagonoDestino;
+            AudioEffects.Instance.PlaySound(IdSonido.Soltar);
+        }
+        else
+        {
+            //Sitio no válido: el edificio vuelve a su hexágono de origen.
+            objetoSeleccionado.MoverASuelo(hexagonoOrigen.PuntoColocacion);
+            AudioEffects.Instance.PlaySound(IdSonido.Cancelar);
+        }
+
+        Deseleccionar();
+        editor.OcultarIndicador(); //apaga la casilla iluminada.
+        editor.MostrarMensaje("msg_move_select");
     }
 
     private void Deseleccionar()
     {
         if (objetoSeleccionado != null)
         {
-            objetoSeleccionado.SetResaltado(false);
+            objetoSeleccionado.SetResaltado(false); //quita también el resaltado rojo.
             objetoSeleccionado.Soltar();
         }
         objetoSeleccionado = null;
+        hexagonoOrigen = null;
+        hexagonoDestino = null;
     }
 }
