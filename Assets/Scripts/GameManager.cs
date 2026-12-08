@@ -8,6 +8,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject[] prefabs;
     [SerializeField] private float velocidadRotacion = 0.4f;
     public float VelocidadRotacion => velocidadRotacion; //variable pública para que el script EstadoRotar la pueda leer
+    [SerializeField] private float gradosPorTick = 60f; //cada cuandos grados suena un tick
+    public float GradosPorTick => gradosPorTick;
+
 
     public event Action<String> MensajeCambiado;
     public event Action<bool> MenuObjetosCambiado;
@@ -46,18 +49,22 @@ public class GameManager : MonoBehaviour
     //Métodos para las opciones del menú inferior
     public void ActivarConstruir()
     {
+        AudioEffects.Instance.PlaySound(IdSonido.HerramientaElegida);
         CambiarEstado(estadoConstruir);
     }
     public void ActivarMover()
     {
+        AudioEffects.Instance.PlaySound(IdSonido.HerramientaElegida);
         CambiarEstado(estadoMover);
     }
     public void ActivarRotar()
     {
+        AudioEffects.Instance.PlaySound(IdSonido.HerramientaElegida);
         CambiarEstado(estadoRotar);
     }
     public void ActivarDestruir()
     {
+        AudioEffects.Instance.PlaySound(IdSonido.HerramientaElegida);
         CambiarEstado(estadoDestruir);
     }
 
@@ -77,6 +84,13 @@ public class GameManager : MonoBehaviour
     public void VolverANeutral()
     {
         CambiarEstado(estadoNeutral);
+    }
+
+    //Cancela lo que se está haciendo, con sonido, y vuelve a neutral.
+    public void CancelarAccion()
+    {
+        AudioEffects.Instance.PlaySound(IdSonido.Cancelar);
+        VolverANeutral(); //llama al método de arriba.
     }
 
     //Elige un prefab y lo crea para seguir al ratón, cada botón del menú lateral llama a un prefab

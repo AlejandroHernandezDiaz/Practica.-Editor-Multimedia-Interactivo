@@ -30,7 +30,8 @@ public class EstadoDestruir : IEstadoEditor
     {
         if (objetoSeleccionado != null)
         {
-            objetoSeleccionado.Destruir();
+            objetoSeleccionado.Destruir(); //se encoge y se destruye
+            AudioEffects.Instance.PlaySound(IdSonido.Eliminar);
         }
 
         objetoSeleccionado = null;
@@ -57,7 +58,7 @@ public class EstadoDestruir : IEstadoEditor
         }
         else
         {
-            editor.VolverANeutral();
+            editor.CancelarAccion();
         }
     }
 

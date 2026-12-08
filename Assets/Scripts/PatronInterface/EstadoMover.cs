@@ -40,7 +40,7 @@ public class EstadoMover : IEstadoEditor
         }
         else
         {
-            editor.VolverANeutral(); //al clickar cualquier cosa que no sea uno de los objetos editables salimos a modo neutral
+            editor.CancelarAccion(); //al clickar cualquier cosa que no sea uno de los objetos editables salimos a modo neutral
         }
     }
 
@@ -55,6 +55,7 @@ public class EstadoMover : IEstadoEditor
         }
         else
         {
+            AudioEffects.Instance.PlaySound(IdSonido.Soltar);
             Deseleccionar();
             editor.MostrarMensaje("msg_move_select");
         }

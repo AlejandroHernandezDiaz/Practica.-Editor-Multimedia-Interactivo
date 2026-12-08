@@ -38,6 +38,7 @@ public class EstadoConstruir : IEstadoEditor
             {
                 objeto.SetResaltado(false);
                 objeto.Soltar();
+                AudioEffects.Instance.PlaySound(IdSonido.Colocar);
                 instanciaActual = null; //se queda donde está
                 editor.VolverANeutral();
             }

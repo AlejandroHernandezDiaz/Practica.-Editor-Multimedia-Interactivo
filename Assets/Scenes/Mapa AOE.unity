@@ -481,6 +481,7 @@ GameObject:
   - component: {fileID: 35365179}
   - component: {fileID: 35365178}
   - component: {fileID: 35365177}
+  - component: {fileID: 35365180}
   m_Layer: 5
   m_Name: Mina
   m_TagString: Untagged
@@ -602,6 +603,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 35365175}
   m_CullTransparentMesh: 1
+--- !u!114 &35365180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 35365175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe9e4a8afbe694d97ae10ced798783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoBoton
 --- !u!1001 &35601876
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -987,6 +1000,72 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 43909089}
   m_CullTransparentMesh: 1
+--- !u!1 &64070037
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 64070039}
+  - component: {fileID: 64070038}
+  m_Layer: 0
+  m_Name: AudioEffects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &64070038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 64070037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c628337eba867ad43bf81dcb97279806, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioEffects
+  sonidos:
+  - id: 0
+    clip: {fileID: 8300000, guid: 32d4b1811dda14a6cb9e059ee8ad17d2, type: 3}
+    volumen: 1
+  - id: 1
+    clip: {fileID: 8300000, guid: 19f89c6e740e7447f9e12a8310d3e973, type: 3}
+    volumen: 1
+  - id: 2
+    clip: {fileID: 8300000, guid: 724131bc8a7f34041bb9f1701f0cb58d, type: 3}
+    volumen: 1
+  - id: 3
+    clip: {fileID: 8300000, guid: 29bde6326b4c34ad8a12da475f79b50a, type: 3}
+    volumen: 1
+  - id: 4
+    clip: {fileID: 8300000, guid: ffb159a21c8a04135a5616979c828fab, type: 3}
+    volumen: 1
+  - id: 5
+    clip: {fileID: 8300000, guid: 6e8772b49f34d402a90016ed445d8a2f, type: 3}
+    volumen: 1
+  - id: 6
+    clip: {fileID: 8300000, guid: a0ca8964c08d54c5dbebf245bdc474ca, type: 3}
+    volumen: 1
+--- !u!4 &64070039
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 64070037}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2051.0505, y: -0.00005, z: 3017.39}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &64789011 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e32149543e8eb8c42a755f8b0334b426, type: 3}
@@ -1531,6 +1610,7 @@ GameObject:
   - component: {fileID: 172161140}
   - component: {fileID: 172161139}
   - component: {fileID: 172161138}
+  - component: {fileID: 172161141}
   m_Layer: 5
   m_Name: Mercado
   m_TagString: Untagged
@@ -1652,6 +1732,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 172161136}
   m_CullTransparentMesh: 1
+--- !u!114 &172161141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 172161136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe9e4a8afbe694d97ae10ced798783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoBoton
 --- !u!1001 &180618393
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3713,6 +3805,7 @@ GameObject:
   - component: {fileID: 366595989}
   - component: {fileID: 366595988}
   - component: {fileID: 366595987}
+  - component: {fileID: 366595990}
   m_Layer: 5
   m_Name: Aserradero
   m_TagString: Untagged
@@ -3834,6 +3927,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 366595985}
   m_CullTransparentMesh: 1
+--- !u!114 &366595990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 366595985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe9e4a8afbe694d97ae10ced798783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoBoton
 --- !u!1 &369260498 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 5f6ca2d04b2f31f4f83712574bef6539, type: 3}
@@ -4039,6 +4144,7 @@ GameObject:
   - component: {fileID: 394143529}
   - component: {fileID: 394143528}
   - component: {fileID: 394143527}
+  - component: {fileID: 394143530}
   m_Layer: 5
   m_Name: Molino
   m_TagString: Untagged
@@ -4160,6 +4266,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 394143525}
   m_CullTransparentMesh: 1
+--- !u!114 &394143530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 394143525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe9e4a8afbe694d97ae10ced798783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoBoton
 --- !u!1 &400213696
 GameObject:
   m_ObjectHideFlags: 0
@@ -4392,6 +4510,7 @@ GameObject:
   - component: {fileID: 413166871}
   - component: {fileID: 413166870}
   - component: {fileID: 413166869}
+  - component: {fileID: 413166872}
   m_Layer: 5
   m_Name: Iglesia
   m_TagString: Untagged
@@ -4513,6 +4632,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 413166867}
   m_CullTransparentMesh: 1
+--- !u!114 &413166872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413166867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe9e4a8afbe694d97ae10ced798783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoBoton
 --- !u!1 &417771923 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 5ff929a395ac81341b43e851d0558c80, type: 3}
@@ -5063,6 +5194,7 @@ GameObject:
   - component: {fileID: 459365429}
   - component: {fileID: 459365428}
   - component: {fileID: 459365427}
+  - component: {fileID: 459365430}
   m_Layer: 5
   m_Name: Atalaya
   m_TagString: Untagged
@@ -5184,6 +5316,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 459365425}
   m_CullTransparentMesh: 1
+--- !u!114 &459365430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 459365425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe9e4a8afbe694d97ae10ced798783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoBoton
 --- !u!1 &461377608 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1b3b5955dba28f24bb56754404f8be6c, type: 3}
@@ -5612,6 +5756,7 @@ GameObject:
   - component: {fileID: 480648077}
   - component: {fileID: 480648076}
   - component: {fileID: 480648075}
+  - component: {fileID: 480648078}
   m_Layer: 5
   m_Name: Casa
   m_TagString: Untagged
@@ -5733,6 +5878,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 480648073}
   m_CullTransparentMesh: 1
+--- !u!114 &480648078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 480648073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe9e4a8afbe694d97ae10ced798783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoBoton
 --- !u!1 &481361051 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1b3b5955dba28f24bb56754404f8be6c, type: 3}
@@ -8526,6 +8683,7 @@ MonoBehaviour:
   - {fileID: 2688011104797717294, guid: fa823c8117bf9eb47af10b4d60c296b5, type: 3}
   - {fileID: 2113654826353288558, guid: 667df49d8d4ffd5439199fe6d710c2fb, type: 3}
   velocidadRotacion: 0.4
+  gradosPorTick: 60
 --- !u!4 &846724961
 Transform:
   m_ObjectHideFlags: 0
@@ -10155,6 +10313,7 @@ GameObject:
   - component: {fileID: 1034517687}
   - component: {fileID: 1034517686}
   - component: {fileID: 1034517685}
+  - component: {fileID: 1034517688}
   m_Layer: 5
   m_Name: Centro Urbano
   m_TagString: Untagged
@@ -10276,6 +10435,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1034517683}
   m_CullTransparentMesh: 1
+--- !u!114 &1034517688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1034517683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe9e4a8afbe694d97ae10ced798783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoBoton
 --- !u!1001 &1040059084
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11747,6 +11918,7 @@ GameObject:
   - component: {fileID: 1213749706}
   - component: {fileID: 1213749705}
   - component: {fileID: 1213749704}
+  - component: {fileID: 1213749707}
   m_Layer: 5
   m_Name: BotonCancelar
   m_TagString: Untagged
@@ -11868,6 +12040,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1213749702}
   m_CullTransparentMesh: 1
+--- !u!114 &1213749707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1213749702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe9e4a8afbe694d97ae10ced798783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoBoton
 --- !u!1 &1219704093
 GameObject:
   m_ObjectHideFlags: 0
@@ -12768,6 +12952,7 @@ GameObject:
   - component: {fileID: 1313177558}
   - component: {fileID: 1313177557}
   - component: {fileID: 1313177556}
+  - component: {fileID: 1313177559}
   m_Layer: 5
   m_Name: BotonConfirmar
   m_TagString: Untagged
@@ -12889,6 +13074,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1313177554}
   m_CullTransparentMesh: 1
+--- !u!114 &1313177559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313177554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe9e4a8afbe694d97ae10ced798783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoBoton
 --- !u!1 &1324855911 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 5f6ca2d04b2f31f4f83712574bef6539, type: 3}
@@ -14396,6 +14593,7 @@ GameObject:
   - component: {fileID: 1510677187}
   - component: {fileID: 1510677186}
   - component: {fileID: 1510677185}
+  - component: {fileID: 1510677188}
   m_Layer: 5
   m_Name: Torre Catapulta
   m_TagString: Untagged
@@ -14517,6 +14715,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1510677183}
   m_CullTransparentMesh: 1
+--- !u!114 &1510677188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1510677183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe9e4a8afbe694d97ae10ced798783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoBoton
 --- !u!1 &1511577993 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1b3b5955dba28f24bb56754404f8be6c, type: 3}
@@ -16099,6 +16309,7 @@ GameObject:
   - component: {fileID: 1615109490}
   - component: {fileID: 1615109489}
   - component: {fileID: 1615109488}
+  - component: {fileID: 1615109491}
   m_Layer: 5
   m_Name: Barracones de soldados
   m_TagString: Untagged
@@ -16220,6 +16431,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1615109486}
   m_CullTransparentMesh: 1
+--- !u!114 &1615109491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1615109486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe9e4a8afbe694d97ae10ced798783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoBoton
 --- !u!1001 &1619088887
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16652,7 +16875,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 26.1
+  m_fontSize: 18.45
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -16935,7 +17158,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 23.55
+  m_fontSize: 24.1
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -17000,6 +17223,7 @@ GameObject:
   - component: {fileID: 1675952462}
   - component: {fileID: 1675952461}
   - component: {fileID: 1675952460}
+  - component: {fileID: 1675952463}
   m_Layer: 5
   m_Name: BotonCancelar
   m_TagString: Untagged
@@ -17073,7 +17297,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 846724960}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: VolverANeutral
+        m_MethodName: CancelarAccion
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -17121,6 +17345,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1675952458}
   m_CullTransparentMesh: 1
+--- !u!114 &1675952463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1675952458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe9e4a8afbe694d97ae10ced798783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoBoton
 --- !u!1001 &1681074864
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17711,6 +17947,7 @@ GameObject:
   - component: {fileID: 1742556733}
   - component: {fileID: 1742556732}
   - component: {fileID: 1742556731}
+  - component: {fileID: 1742556734}
   m_Layer: 5
   m_Name: Barracones de arqueros
   m_TagString: Untagged
@@ -17832,6 +18069,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1742556729}
   m_CullTransparentMesh: 1
+--- !u!114 &1742556734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1742556729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe9e4a8afbe694d97ae10ced798783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoBoton
 --- !u!1001 &1752623085
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19566,7 +19815,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 26.5
+  m_fontSize: 18.55
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -20647,6 +20896,7 @@ GameObject:
   - component: {fileID: 2065655227}
   - component: {fileID: 2065655226}
   - component: {fileID: 2065655225}
+  - component: {fileID: 2065655228}
   m_Layer: 5
   m_Name: Forja
   m_TagString: Untagged
@@ -20768,6 +21018,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2065655223}
   m_CullTransparentMesh: 1
+--- !u!114 &2065655228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2065655223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfe9e4a8afbe694d97ae10ced798783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonidoBoton
 --- !u!1 &2068833858 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1b3b5955dba28f24bb56754404f8be6c, type: 3}
@@ -21251,3 +21513,4 @@ SceneRoots:
   - {fileID: 1509818245}
   - {fileID: 1662933653}
   - {fileID: 846724961}
+  - {fileID: 64070039}
