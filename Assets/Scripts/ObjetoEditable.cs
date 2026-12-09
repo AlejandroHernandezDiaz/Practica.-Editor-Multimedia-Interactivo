@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+//Script que llevan todos los edificios construibles. Gestiona sus animaciones, el resaltado de color, su altura cuando están en el aire y el hexágono de terreno donde están colocados.
 public class ObjetoEditable : MonoBehaviour
 {
     //variables de  duración de las animaciones de aparición, aterrizaje y destrucción del objeto. Y escalado del squash and stretch.
@@ -10,16 +11,16 @@ public class ObjetoEditable : MonoBehaviour
     [SerializeField] private float duracionEliminar = 0.25f;
 
     //variables de color e intensidad de los resaltados.
-    [SerializeField] private Color colorResaltado = new Color(1f, 0.85f, 0.2f);
-    [SerializeField, Range(0f, 1f)] private float intensidadResaltado = 0.5f;
-    [SerializeField] private Color colorInvalido = Color.red;
-    public Hexagono HexagonoActual { get; set; }                                           //el hexágono donde está colocado.
+    [SerializeField] private Color colorResaltado = new Color(1f, 0.85f, 0.2f);            //color al seleccionarlo.
+    [SerializeField, Range(0f, 1f)] private float intensidadResaltado = 0.5f;              //cuánto se mezcla con el color original.
+    [SerializeField] private Color colorInvalido = Color.red;                              //color si la posición no es válida.
+    public Hexagono HexagonoActual { get; set; }                                           //el hexágono donde está colocado el edificio, null si no está colocado.
 
     //altura a la que va el objeto en el aire y velocidad a la que sube y baja.
     [SerializeField] private float alturaLevantado = 1.5f;
     [SerializeField] private float velocidadVertical = 4f;
 
-    [SerializeField] private ParticleSystem particulasAterrizaje;                          //efecto de partículas
+    [SerializeField] private ParticleSystem particulasAterrizaje;                          //efecto de partículas al tocar el suelo.
 
     private Vector3 puntoSuelo;                                                            //donde está el objeto sobre el suelo, sin la altura.
     private float alturaActual;
@@ -27,8 +28,9 @@ public class ObjetoEditable : MonoBehaviour
     private bool aterrizando;
 
     private static readonly int IdColorBase = Shader.PropertyToID("_BaseColor");           //URP / HDRP
-    private static readonly int IdColor = Shader.PropertyToID("Color");
+    private static readonly int IdColor = Shader.PropertyToID("Color");                    //Built-in
 
+    //un material del objeto, la propiedad de color que usa y su color original.
     private class DyedMaterial
     {
         public Material material;
@@ -40,15 +42,17 @@ public class ObjetoEditable : MonoBehaviour
 
     private Vector3 escalaOriginal;
 
+    //Se ejecuta una vez al crear el edificio, guarda su escala original y el color original de sus materiales.
     private void Awake()
     {
         escalaOriginal = transform.localScale;
         GuardarMateriales();
     }
 
+    //Sube o baja el edificio desde su actura actual hasta la altura objetivo. Al tocar el suelo lanza la animación de aterrizaje.
     private void Update()
     {
-        if (alturaActual == alturaObjetivo) return;
+        if (alturaActual == alturaObjetivo) return;                                        //Si ya está a la altura correspondiente no hace nada.
 
         alturaActual = Mathf.MoveTowards(alturaActual, alturaObjetivo, velocidadVertical * Time.deltaTime);
         AplicarPosicion();
@@ -61,6 +65,7 @@ public class ObjetoEditable : MonoBehaviour
         }
     }
 
+    //Crea las partículas al aterrizar.
     private void CrearParticulas()
     {
         if (particulasAterrizaje == null) return;
@@ -94,6 +99,7 @@ public class ObjetoEditable : MonoBehaviour
         AplicarPosicion();
     }
 
+    //Mueve el objeto a la posición del suelo, mas la actura actual.
     private void AplicarPosicion()
     {
         transform.position = puntoSuelo + Vector3.up * alturaActual;
@@ -127,6 +133,7 @@ public class ObjetoEditable : MonoBehaviour
         }
     }
 
+    //Mezcla el color original de cada material con el color de destino.
     private void MezclarColor(Color destino)
     {
         foreach (DyedMaterial dyed in materiales)
@@ -136,6 +143,7 @@ public class ObjetoEditable : MonoBehaviour
         }
     }
 
+    //Devuelve cada material a su color original.
     private void RestaurarColor()
     {
         foreach (DyedMaterial dyed in materiales)
@@ -144,6 +152,7 @@ public class ObjetoEditable : MonoBehaviour
         }
     }
 
+    //Guarda una copia de los materiales y su color original, para poder resaltar y luego restaurar lo original.
     private void GuardarMateriales()
     {
         foreach (Renderer render in GetComponentsInChildren<Renderer>())
@@ -160,11 +169,12 @@ public class ObjetoEditable : MonoBehaviour
         }
     }
 
+    //Se ejecuta al destruirse el edificio, destruyendo las copias de materiales creadas en el script.
     private void OnDestroy()
     {
         foreach (DyedMaterial dyed in materiales)
         {
-            if (dyed.material != null) Destroy(dyed.material);
+            if (dyed.material != null) Destroy(dyed.material);                             //Destruye el material si todavía existe.
         }
     }
 
@@ -190,12 +200,12 @@ public class ObjetoEditable : MonoBehaviour
     {
         if (HexagonoActual != null)
         {
-            HexagonoActual.Liberar(); //el hexágono vuelve a estar libre.
+            HexagonoActual.Liberar();                                                      //el hexágono vuelve a estar libre.
         }
 
         foreach (Collider objetocollider in GetComponentsInChildren<Collider>())
         {
-            objetocollider.enabled = false; //mientras desaparece no se puede seleccionar.
+            objetocollider.enabled = false;                                                //mientras desaparece no se puede seleccionar.
         }
 
         LeanTween.cancel(gameObject);

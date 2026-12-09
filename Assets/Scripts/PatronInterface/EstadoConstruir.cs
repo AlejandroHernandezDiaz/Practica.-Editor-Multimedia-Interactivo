@@ -71,6 +71,13 @@ public class EstadoConstruir : IEstadoEditor
 
         posicionValida = valida;
         objeto.SetInvalido(!valida);
-        editor.MostrarMensaje(valida ? "msg_place" : "msg_no_build");
+        if (valida)
+        {
+            editor.MostrarMensaje("msg_place");
+        }
+        else
+        {
+            editor.MostrarMensaje("msg_no_build");
+        }
     }
 }

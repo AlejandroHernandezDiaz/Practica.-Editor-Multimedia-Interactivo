@@ -78,7 +78,7 @@ public class Hexagono : MonoBehaviour
             }
 
             Color aviso;
-            if(valido)
+            if (valido)
             {
                 aviso = colorValido;
             }

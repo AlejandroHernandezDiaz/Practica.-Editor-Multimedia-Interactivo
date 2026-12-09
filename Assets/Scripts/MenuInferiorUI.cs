@@ -10,6 +10,7 @@ public class MenuInferiorUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     [SerializeField] private float margenOculto = 20f;                                     //margen para que el menú salga entero de la pantalla en modo construir.
     [SerializeField] private float duracion = 0.3f;                                        //duracion de la animacion de desplegarse y ocultarse.
 
+    //posiciones posibles del menú inferior.
     private Vector2 posicionDesplegada;
     private Vector3 posicionTab;
     private Vector2 posicionOculta;

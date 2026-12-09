@@ -79,7 +79,14 @@ public class EstadoMover : IEstadoEditor
 
         destinoValido = valido;
         objetoSeleccionado.SetInvalido(!valido);
-        editor.MostrarMensaje(valido ? "msg_move_drag" : "msg_no_build");
+        if (valido)
+        {
+            editor.MostrarMensaje("msg_move_drag");
+        }
+        else
+        {
+            editor.MostrarMensaje("msg_no_build");
+        }
     }
 
     private void Soltar(GameManager editor)
