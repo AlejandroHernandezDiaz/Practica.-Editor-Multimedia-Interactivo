@@ -3,25 +3,30 @@ using System.Collections.Generic;
 
 public class ObjetoEditable : MonoBehaviour
 {
+    //variables de  duración de las animaciones de aparición, aterrizaje y destrucción del objeto. Y escalado del squash and stretch.
     [SerializeField] float duracionAparicion = 0.25f;
     [SerializeField] private Vector3 escalaAplastado = new Vector3(1.2f, 0.8f, 1.2f);
     [SerializeField] private float duracionAterrizaje = 0.2f;
     [SerializeField] private float duracionEliminar = 0.25f;
+
+    //variables de color e intensidad de los resaltados.
     [SerializeField] private Color colorResaltado = new Color(1f, 0.85f, 0.2f);
     [SerializeField, Range(0f, 1f)] private float intensidadResaltado = 0.5f;
     [SerializeField] private Color colorInvalido = Color.red;
-    public Hexagono HexagonoActual { get; set; } //el hexágono donde está colocado.
+    public Hexagono HexagonoActual { get; set; }                                           //el hexágono donde está colocado.
 
+    //altura a la que va el objeto en el aire y velocidad a la que sube y baja.
     [SerializeField] private float alturaLevantado = 1.5f;
     [SerializeField] private float velocidadVertical = 4f;
-    [SerializeField] private ParticleSystem particulasAterrizaje; //efecto de partículas
 
-    private Vector3 puntoSuelo; //donde está el objeto sobre el suelo, sin la altura.
+    [SerializeField] private ParticleSystem particulasAterrizaje;                          //efecto de partículas
+
+    private Vector3 puntoSuelo;                                                            //donde está el objeto sobre el suelo, sin la altura.
     private float alturaActual;
     private float alturaObjetivo;
     private bool aterrizando;
 
-    private static readonly int IdColorBase = Shader.PropertyToID("_BaseColor"); //URP / HDRP
+    private static readonly int IdColorBase = Shader.PropertyToID("_BaseColor");           //URP / HDRP
     private static readonly int IdColor = Shader.PropertyToID("Color");
 
     private class DyedMaterial
@@ -112,7 +117,14 @@ public class ObjetoEditable : MonoBehaviour
     //"inválido" es true para ponerlo en rojo.
     public void SetInvalido(bool invalido)
     {
-        MezclarColor(invalido ? colorInvalido : colorResaltado);
+        if(invalido)
+        {
+            MezclarColor(colorInvalido);
+        }
+        else
+        {
+            MezclarColor(colorResaltado);
+        }
     }
 
     private void MezclarColor(Color destino)
